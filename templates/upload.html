@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload CSV</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='upload.css') }}">
+    <style>
+        /* Skip option, kept on top of the background video and overlay */
+        .skip-option {
+            position: relative;
+            z-index: 10;
+            margin-top: 20px;
+            text-align: center;
+            color: #fff;
+        }
+        .skip-option p {
+            margin: 0 0 10px;
+        }
+        .skip-button {
+            display: inline-block;
+            padding: 10px 22px;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            color: #fff;
+            text-decoration: none;
+            background: transparent;
+        }
+        .skip-button:hover {
+            background: #fff;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+<section class="showcase">
+    <header>
+        <h1 class="logo">Upload CSV to Generate New Model</h1>
+    </header>
+    <video autoplay muted loop id="background-video">
+        <source src="{{ url_for('static', filename='home.mp4') }}" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+    <form action="/upload_csv" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".csv" required><br><br>
+        <input type="submit" value="Upload and Train Model">
+    </form>
+
+    <div class="skip-option">
+        <p>Don't have a CSV file?</p>
+        <a href="{{ url_for('skip_upload') }}" class="skip-button">Skip and Use Existing Model</a>
+    </div>
+</section>
+</body>
+</html>
